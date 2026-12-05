@@ -1,7 +1,12 @@
 [tools]
 rumdl = "0.3.10"
 
+[tasks."check:tasks"]
+description = "Every task definition is valid"
+run = "mise tasks validate"
+
 [tasks.check]
 description = "Lint the profile README"
+depends = ["check:tasks"]
 # The tagline is emphasis, not a heading, and GitHub wraps prose itself.
 run = "rumdl check --disable MD013,MD036 README.md"
