@@ -31,8 +31,8 @@ run = "mise tasks validate"
 
 [tasks."check:readme"]
 description = "Lint the profile README"
-# GitHub wraps prose itself.
-run = "rumdl check --disable MD013 README.md"
+# GitHub wraps prose itself, and the header is a theme-aware <picture> hero.
+run = "rumdl check --disable MD013,MD033,MD041 README.md"
 
 [tasks."check:types"]
 description = "Type-check the Worker"
