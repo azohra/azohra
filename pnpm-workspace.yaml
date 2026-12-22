@@ -1,0 +1,6 @@
+# mise selects the declared pnpm; keep pnpm's overlapping self-switcher off.
+pmOnFail: ignore
+
+allowBuilds:
+  esbuild: true
+  workerd: true
