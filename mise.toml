@@ -1,12 +1,66 @@
+redactions = ["CLOUDFLARE_API_TOKEN"]
+
 [tools]
+node = "24"
+pnpm = "12.1.0"
 rumdl = "0.3.10"
+
+[env]
+_.path = ["./node_modules/.bin"]
+
+# What this repository needs in its environment, and which of those
+# disclosure would compromise. Read it; do not restate it.
+[tasks."env:contract"]
+hide = true
+description = "Every variable this repository needs, and whether it is a secret"
+run = """
+cat <<'CONTRACT'
+secret  CLOUDFLARE_API_TOKEN
+CONTRACT
+"""
+
+[tasks.install]
+description = "Install Node dependencies"
+sources = ["package.json", "pnpm-lock.yaml"]
+outputs = ["node_modules/.modules.yaml"]
+run = "pnpm install --frozen-lockfile"
 
 [tasks."check:tasks"]
 description = "Every task definition is valid"
 run = "mise tasks validate"
 
-[tasks.check]
+[tasks."check:readme"]
 description = "Lint the profile README"
-depends = ["check:tasks"]
 # GitHub wraps prose itself.
 run = "rumdl check --disable MD013 README.md"
+
+[tasks."check:types"]
+description = "Type-check the Worker"
+depends = ["install"]
+run = "tsc --noEmit"
+
+[tasks.test]
+description = "Run Worker unit tests"
+depends = ["install"]
+run = "vitest run"
+
+[tasks."check:bundle"]
+description = "Verify the Cloudflare Worker bundle"
+depends = ["install"]
+run = "wrangler deploy --dry-run"
+
+[tasks.check]
+description = "Lint README, typecheck, test, and verify the Worker bundle"
+depends = ["check:tasks", "check:readme", "check:types", "test", "check:bundle"]
+
+[tasks.dev]
+description = "Run the profile card Worker locally"
+depends = ["install"]
+run = "wrangler dev"
+
+[tasks.deploy]
+description = "Deploy the checked-out commit to card.azohra.com"
+depends = ["install"]
+confirm = "Deploy card.azohra.com to production?"
+timeout = "5m"
+run = 'wrangler deploy --tag "$(git rev-parse --short HEAD)"'
