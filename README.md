@@ -1,6 +1,10 @@
-# Justin Watts
-
-I'm a Distinguished Engineer at TELUS and a competition paraglider living in Nelson, BC.
+<a href="https://justin.azohra.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://card.azohra.com/profile.svg?theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://card.azohra.com/profile.svg?theme=light">
+    <img alt="Justin Watts — Distinguished Engineer at TELUS and competition paraglider in Nelson, BC" src="https://card.azohra.com/profile.svg?theme=dark" width="100%">
+  </picture>
+</a>
 
 At work, I build AI platforms and infrastructure: [Gizmos](https://gizmos.run/), Fuel iX, the Sovereign AI Factory, and the Agentic Control Plane. When a problem is still fuzzy, I'd rather put working code in people's hands than debate a slide deck.
 
