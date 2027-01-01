@@ -56,7 +56,11 @@ depends = ["check:tasks", "check:readme", "check:types", "test", "check:bundle"]
 [tasks.dev]
 description = "Run the profile card Worker locally"
 depends = ["install"]
-run = "wrangler dev"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+exec wrangler dev ${PORT:+--port "$PORT" --ip "${HOST:-127.0.0.1}"} --inspector-port 0
+"""
 
 [tasks.deploy]
 description = "Deploy the checked-out commit to card.azohra.com"
